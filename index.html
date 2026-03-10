@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corsel Technologies — Projects</title>
+    <meta name="description"
+        content="Real-world Flutter and Firebase apps built by Corsel Technologies — Booklore, RapidMedik, Zedcasa, Medislash, Proppins and more." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bgPrimary: '#050b18',
+              bgSecondary: '#0a1628',
+              textPrimary: '#f0f4ff',
+              textSecondary: '#8a9bc5',
+              accent1: '#6c63ff',
+              accent2: '#00d4ff',
+            },
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    <style type="text/tailwindcss">
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        @layer base {
+            :root {
+              --bg-primary: #050b18;
+              --bg-secondary: #0a1628;
+              --bg-card: rgba(255, 255, 255, 0.04);
+              --bg-card-hover: rgba(255, 255, 255, 0.08);
+            
+              --accent-1: #6c63ff;
+              --accent-2: #00d4ff;
+              --accent-3: #ff6584;
+              --accent-4: #43e97b;
+            
+              --grad-main: linear-gradient(135deg, #6c63ff 0%, #00d4ff 100%);
+              --grad-warm: linear-gradient(135deg, #ff6584 0%, #6c63ff 100%);
+              --grad-green: linear-gradient(135deg, #43e97b 0%, #00d4ff 100%);
+            
+              --text-primary: #f0f4ff;
+              --text-secondary: #8a9bc5;
+              --text-muted: #4a5a7a;
+            
+              --border: rgba(108, 99, 255, 0.2);
+              --border-hover: rgba(0, 212, 255, 0.4);
+            
+              --glass: rgba(255, 255, 255, 0.04);
+              --glass-border: rgba(255, 255, 255, 0.08);
+            
+              --radius-sm: 8px;
+              --radius-md: 16px;
+              --radius-lg: 24px;
+              --radius-xl: 32px;
+            
+              --shadow-glow: 0 0 40px rgba(108, 99, 255, 0.3);
+              --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+              --shadow-intense: 0 20px 60px rgba(108, 99, 255, 0.25);
+            
+              --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+              --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            
+            body {
+              background-color: var(--bg-primary);
+              color: var(--text-primary);
+              font-family: 'Outfit', sans-serif;
+              line-height: 1.6;
+              overflow-x: hidden;
+              cursor: none;
+            }
+            
+            a {
+              text-decoration: none;
+              color: inherit;
+            }
+            
+            ul {
+              list-style: none;
+            }
+            
+            img {
+              max-width: 100%;
+            }
+            
+            button {
+              border: none;
+              background: transparent;
+              font-family: inherit;
+              cursor: none;
+            }
+        }
+
+        @layer components {
+            .container {
+              max-width: 1200px !important;
+              margin-left: auto !important;
+              margin-right: auto !important;
+              padding-left: 2rem !important;
+              padding-right: 2rem !important;
+              width: 100% !important;
+            }
+            
+            #cursor {
+              width: 12px;
+              height: 12px;
+              background: var(--accent-1);
+              border-radius: 50%;
+              position: fixed;
+              top: 0;
+              left: 0;
+              pointer-events: none;
+              z-index: 99999;
+              transform: translate(-50%, -50%);
+              transition: width 0.2s, height 0.2s, background 0.2s;
+              mix-blend-mode: difference;
+            }
+            
+            #cursor-follower {
+              width: 36px;
+              height: 36px;
+              border: 1.5px solid var(--accent-2);
+              border-radius: 50%;
+              position: fixed;
+              top: 0;
+              left: 0;
+              pointer-events: none;
+              z-index: 99998;
+              transform: translate(-50%, -50%);
+              transition: transform 0.12s ease, width 0.3s, height 0.3s;
+              opacity: 0.6;
+            }
+            
+            body.hovering #cursor {
+              width: 22px;
+              height: 22px;
+              background: var(--accent-2);
+            }
+            
+            body.hovering #cursor-follower {
+              width: 54px;
+              height: 54px;
+              opacity: 0.3;
+            }
+            
+            ::-webkit-scrollbar {
+              width: 5px;
+            }
+            
+            ::-webkit-scrollbar-track {
+              background: var(--bg-primary);
+            }
+            
+            ::-webkit-scrollbar-thumb {
+              background: var(--accent-1);
+              border-radius: 99px;
+            }
+            
+            #particles-canvas {
+              position: fixed;
+              inset: 0;
+              pointer-events: none;
+              z-index: 0;
+            }
+            
+            body::before {
+              content: '';
+              position: fixed;
+              inset: 0;
+              background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+              pointer-events: none;
+              z-index: 1;
+              opacity: 0.3;
+            }
+            
+            /* ---- Grid Utilities ---- */
+            .grid-2 {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 2rem;
+            }
+            
+            .grid-3 {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 2rem;
+            }
+            
+            .grid-4 {
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              gap: 1.5rem;
+            }
+            
+            /* ---- Flex Utilities ---- */
+            .flex-center {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            
+            .flex-between {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            }
+            
+            .flex-col {
+              display: flex;
+              flex-direction: column;
+            }
+            
+            .gap-1 { gap: 0.5rem; }
+            .gap-2 { gap: 1rem; }
+            .gap-3 { gap: 1.5rem; }
+            
+            /* ---- Form Elements ---- */
+            .form-group { margin-bottom: 1.5rem; }
+            .form-label {
+              display: block;
+              font-size: 0.85rem;
+              font-weight: 600;
+              color: var(--text-secondary);
+              margin-bottom: 0.5rem;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+            }
+            
+            .form-input, .form-textarea, .form-select {
+              width: 100%;
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid var(--glass-border);
+              border-radius: var(--radius-md);
+              color: var(--text-primary);
+              font-family: 'Outfit', sans-serif;
+              font-size: 0.95rem;
+              padding: 0.9rem 1.2rem;
+              transition: var(--transition);
+              outline: none;
+            }
+            
+            .form-input:focus, .form-textarea:focus, .form-select:focus {
+              border-color: var(--accent-1);
+              box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+              background: rgba(108, 99, 255, 0.06);
+            }
+            
+            .form-textarea {
+              resize: vertical;
+              min-height: 140px;
+            }
+            
+            .section {
+              padding: 6rem 0;
+              position: relative;
+              z-index: 2;
+            }
+            
+            .section-sm {
+              padding: 4rem 0;
+              position: relative;
+              z-index: 2;
+            }
+            
+            .display-xl {
+              font-size: clamp(2.5rem, 6vw, 5rem);
+              font-weight: 900;
+              line-height: 1.05;
+              letter-spacing: -0.03em;
+            }
+            
+            .display-lg {
+              font-size: clamp(2rem, 4vw, 3.5rem);
+              font-weight: 800;
+              line-height: 1.1;
+              letter-spacing: -0.02em;
+            }
+            
+            .display-md {
+              font-size: clamp(1.5rem, 3vw, 2.5rem);
+              font-weight: 700;
+              line-height: 1.2;
+            }
+            
+            .text-gradient {
+              background: var(--grad-main);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+            
+            .text-gradient-warm {
+              background: var(--grad-warm);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+            
+            .text-gradient-green {
+              background: var(--grad-green);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+              background-clip: text;
+            }
+            
+            .section-header {
+              margin-bottom: 4rem;
+            }
+            
+            .section-tag {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.5rem;
+              font-family: 'JetBrains Mono', monospace;
+              font-size: 0.75rem;
+              font-weight: 500;
+              color: var(--accent-2);
+              text-transform: uppercase;
+              letter-spacing: 0.2em;
+              background: rgba(0, 212, 255, 0.08);
+              border: 1px solid rgba(0, 212, 255, 0.2);
+              padding: 0.4rem 1rem;
+              border-radius: 99px;
+              margin-bottom: 1rem;
+            }
+            
+            .section-tag::before {
+              content: '//';
+              opacity: 0.5;
+            }
+            
+            .glass-card {
+              background: var(--bg-card);
+              border: 1px solid var(--glass-border);
+              border-radius: var(--radius-lg);
+              backdrop-filter: blur(20px);
+              -webkit-backdrop-filter: blur(20px);
+              transition: var(--transition);
+            }
+            
+            .glass-card:hover {
+              background: var(--bg-card-hover);
+              border-color: var(--border-hover);
+              box-shadow: var(--shadow-intense);
+              transform: translateY(-4px);
+            }
+            
+            .btn {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.6rem;
+              padding: 0.85rem 2rem;
+              border-radius: 99px;
+              font-size: 0.95rem;
+              font-weight: 600;
+              transition: var(--transition);
+              position: relative;
+              overflow: hidden;
+            }
+            
+            .btn::after {
+              content: '';
+              position: absolute;
+              inset: 0;
+              background: rgba(255, 255, 255, 0.1);
+              transform: translateX(-100%);
+              transition: transform 0.3s ease;
+            }
+            
+            .btn:hover::after {
+              transform: translateX(0);
+            }
+            
+            .btn-primary {
+              background: var(--grad-main);
+              color: #fff;
+              box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+            }
+            
+            .btn-primary:hover {
+              box-shadow: 0 8px 30px rgba(108, 99, 255, 0.6);
+              transform: translateY(-2px);
+            }
+            
+            .btn-outline {
+              border: 1.5px solid var(--border);
+              color: var(--text-primary);
+            }
+            
+            .btn-outline:hover {
+              border-color: var(--accent-2);
+              color: var(--accent-2);
+              box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+            }
+            
+            .btn-sm {
+              padding: 0.6rem 1.4rem;
+              font-size: 0.85rem;
+            }
+            
+            .btn-lg {
+              padding: 1.1rem 2.5rem;
+              font-size: 1.05rem;
+            }
+            
+            .tag {
+              display: inline-block;
+              padding: 0.3rem 0.9rem;
+              border-radius: 99px;
+              font-size: 0.78rem;
+              font-weight: 600;
+              font-family: 'JetBrains Mono', monospace;
+            }
+            
+            .tag-violet {
+              background: rgba(108, 99, 255, 0.15);
+              color: #a89ef5;
+              border: 1px solid rgba(108, 99, 255, 0.3);
+            }
+            
+            .tag-cyan {
+              background: rgba(0, 212, 255, 0.1);
+              color: #7ee8fd;
+              border: 1px solid rgba(0, 212, 255, 0.25);
+            }
+            
+            .tag-pink {
+              background: rgba(255, 101, 132, 0.1);
+              color: #ffb3c6;
+              border: 1px solid rgba(255, 101, 132, 0.25);
+            }
+            
+            .tag-green {
+              background: rgba(67, 233, 123, 0.1);
+              color: #9dffc4;
+              border: 1px solid rgba(67, 233, 123, 0.25);
+            }
+            
+            .reveal {
+              opacity: 0;
+              transform: translateY(40px);
+              transition: opacity 0.7s ease, transform 0.7s ease;
+            }
+            
+            .reveal.visible {
+              opacity: 1;
+              transform: translateY(0);
+            }
+            
+            .orb {
+              position: absolute;
+              border-radius: 50%;
+              filter: blur(80px);
+              pointer-events: none;
+              z-index: 0;
+            }
+            
+            .orb-violet {
+              background: rgba(108, 99, 255, 0.25);
+            }
+            
+            .orb-cyan {
+              background: rgba(0, 212, 255, 0.15);
+            }
+            
+            .wm-wrap {
+              position: fixed;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              z-index: 0;
+              pointer-events: none;
+              user-select: none;
+              white-space: nowrap;
+              overflow: visible;
+              width: 100vw;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              gap: 0;
+              opacity: 0;
+              animation: wmReveal 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+            }
+            
+            .wm-line {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.06em;
+            }
+            
+            .wm-letter {
+              font-family: 'Outfit', sans-serif;
+              font-size: clamp(5rem, 14vw, 13rem);
+              font-weight: 900;
+              letter-spacing: -0.04em;
+              line-height: 0.88;
+              color: transparent;
+              -webkit-text-stroke: 1px rgba(108, 99, 255, 0.13);
+              display: inline-block;
+              animation: wmFloat 5s ease-in-out infinite;
+              position: relative;
+            }
+            
+            .wm-shimmer {
+              position: absolute;
+              inset: 0;
+              background: linear-gradient(110deg,
+                  transparent 20%,
+                  rgba(108, 99, 255, 0.45) 42%,
+                  rgba(0, 212, 255, 0.55) 50%,
+                  rgba(67, 233, 123, 0.30) 58%,
+                  transparent 80%);
+              background-size: 250% 100%;
+              -webkit-background-clip: text;
+              background-clip: text;
+              color: transparent;
+              font-family: 'Outfit', sans-serif;
+              font-size: clamp(5rem, 14vw, 13rem);
+              font-weight: 900;
+              letter-spacing: -0.04em;
+              line-height: 0.88;
+              white-space: nowrap;
+              animation: wmShimmer 4s linear infinite;
+              pointer-events: none;
+            }
+            
+            .wm-letter:nth-child(1) { animation-delay: 0.00s; }
+            .wm-letter:nth-child(2) { animation-delay: 0.10s; }
+            .wm-letter:nth-child(3) { animation-delay: 0.20s; }
+            .wm-letter:nth-child(4) { animation-delay: 0.30s; }
+            .wm-letter:nth-child(5) { animation-delay: 0.40s; }
+            .wm-letter:nth-child(6) { animation-delay: 0.50s; }
+            .wm-letter:nth-child(7) { animation-delay: 0.60s; }
+            .wm-letter:nth-child(8) { animation-delay: 0.70s; }
+            .wm-letter:nth-child(9) { animation-delay: 0.80s; }
+            
+            @keyframes wmReveal {
+              0% { opacity: 0; transform: translate(-50%, -50%) scale(0.92) blur(16px); filter: blur(16px); }
+              60% { opacity: 1; transform: translate(-50%, -50%) scale(1.01); filter: blur(0); }
+              100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+            }
+            @keyframes wmFloat {
+              0%, 100% { transform: translateY(0px) rotate(0deg); }
+              25% { transform: translateY(-10px) rotate(-0.4deg); }
+              75% { transform: translateY(5px) rotate(0.25deg); }
+            }
+            @keyframes wmShimmer {
+              0% { background-position: 200% center; }
+              100% { background-position: -100% center; }
+            }
+            @keyframes pulse-dot {
+              0%, 100% { opacity: 1; transform: scale(1); }
+              50% { opacity: 0.4; transform: scale(0.7); }
+            }
+            
+            /* ---- Navbar ---- */
+            .navbar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                padding: 1.2rem 0;
+                transition: var(--transition);
+            }
+            .navbar.scrolled {
+                background: rgba(5, 11, 24, 0.85);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border-bottom: 1px solid var(--glass-border);
+                padding: 0.9rem 0;
+            }
+            .nav-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .nav-logo {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-size: 1.25rem;
+                font-weight: 800;
+                letter-spacing: -0.02em;
+            }
+            .nav-logo-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                background: var(--grad-main);
+                display: grid;
+                place-items: center;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: #fff;
+                box-shadow: 0 0 20px rgba(108, 99, 255, 0.5);
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+            }
+            .nav-link {
+                padding: 0.5rem 1rem;
+                border-radius: 99px;
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: var(--text-secondary);
+                transition: var(--transition);
+                position: relative;
+            }
+            .nav-link:hover,
+            .nav-link.active {
+                color: var(--text-primary);
+                background: rgba(255, 255, 255, 0.06);
+            }
+            .nav-link.active::after {
+                content: '';
+                position: absolute;
+                bottom: 6px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: var(--accent-2);
+            }
+            .nav-cta {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            .nav-menu-btn {
+                display: none;
+                width: 40px;
+                height: 40px;
+                border-radius: var(--radius-sm);
+                background: var(--glass);
+                border: 1px solid var(--glass-border);
+                color: var(--text-primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+            }
+            .nav-menu-btn span {
+                display: block;
+                width: 22px;
+                height: 1.5px;
+                background: var(--text-primary);
+                border-radius: 99px;
+                transition: var(--transition);
+            }
+            .nav-menu-btn.open span:nth-child(1) {
+                transform: translateY(6.5px) rotate(45deg);
+            }
+            .nav-menu-btn.open span:nth-child(2) {
+                opacity: 0;
+            }
+            .nav-menu-btn.open span:nth-child(3) {
+                transform: translateY(-6.5px) rotate(-45deg);
+            }
+            
+            /* Mobile Nav */
+            .mobile-nav {
+                position: fixed;
+                inset: 0;
+                top: 0;
+                background: rgba(5, 11, 24, 0.97);
+                backdrop-filter: blur(24px);
+                z-index: 999;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .mobile-nav.open {
+                transform: translateX(0);
+            }
+            .mobile-nav-link {
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--text-secondary);
+                transition: var(--transition);
+            }
+            .mobile-nav-link:hover {
+                color: var(--text-primary);
+            }
+            
+            /* ---- Footer ---- */
+            .footer {
+                position: relative;
+                z-index: 2;
+                padding: 4rem 0 2rem;
+                border-top: 1px solid var(--glass-border);
+            }
+            .footer-inner {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr;
+                gap: 3rem;
+                margin-bottom: 3rem;
+            }
+            .footer-brand p {
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+                max-width: 280px;
+                margin-top: 1rem;
+                line-height: 1.7;
+            }
+            .footer-links-heading {
+                font-size: 0.8rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                color: var(--text-secondary);
+                margin-bottom: 1.25rem;
+            }
+            .footer-links li+li {
+                margin-top: 0.6rem;
+            }
+            .footer-links a {
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+                transition: var(--transition);
+            }
+            .footer-links a:hover {
+                color: var(--accent-2);
+            }
+            .footer-bottom {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 2rem;
+                border-top: 1px solid var(--glass-border);
+                font-size: 0.82rem;
+                color: var(--text-muted);
+            }
+            .footer-socials {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            .social-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                background: var(--glass);
+                border: 1px solid var(--glass-border);
+                display: grid;
+                place-items: center;
+                transition: var(--transition);
+                color: var(--text-secondary);
+            }
+            .social-icon:hover {
+                border-color: var(--accent-1);
+                color: var(--accent-1);
+                box-shadow: 0 0 16px rgba(108, 99, 255, 0.3);
+                transform: translateY(-2px);
+            }
+            .social-icon svg {
+                width: 16px;
+                height: 16px;
+                fill: currentColor;
+            }
+            .status-dot {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-size: 0.8rem;
+                color: var(--accent-4);
+                font-family: 'JetBrains Mono', monospace;
+            }
+            .status-dot::before {
+                content: '';
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--accent-4);
+                box-shadow: 0 0 10px var(--accent-4);
+                animation: pulse-dot 2s infinite;
+            }
+            .page-hero {
+                min-height: 45vh;
+                display: flex;
+                align-items: flex-end;
+                padding: 8rem 0 4rem;
+                position: relative;
+            }
+            .page-hero-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.72rem;
+                color: var(--accent-1);
+                background: rgba(108, 99, 255, 0.08);
+                border: 1px solid rgba(108, 99, 255, 0.2);
+                padding: 0.4rem 1rem;
+                border-radius: 99px;
+                margin-bottom: 1.25rem;
+            }
+            .page-hero-badge::before {
+                content: '→';
+            }
+            @media (max-width: 1024px) {
+                .grid-3, .grid-4 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+            @media (max-width: 900px) {
+                .nav-links, .nav-cta .btn { display: none; }
+                .nav-menu-btn { display: flex; }
+            }
+            @media (max-width: 768px) {
+                .grid-2, .grid-3, .grid-4 {
+                    grid-template-columns: 1fr;
+                }
+                .container { padding: 0 1.25rem; }
+                .display-xl { font-size: 2.5rem; }
+                .display-lg { font-size: 2rem; }
+                .display-md { font-size: 1.75rem; }
+                .btn { width: 100%; justify-content: center; }
+                .wm-letter { font-size: clamp(3rem, 12vw, 13rem); }
+                body { cursor: auto; }
+                #cursor, #cursor-follower { display: none; }
+                .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+                .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            }
+        }
+        /* ---- Filter Bar ---- */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 3.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            transition: var(--transition);
+            cursor: none;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: rgba(108, 99, 255, 0.15);
+            border-color: var(--accent-1);
+            color: var(--text-primary);
+        }
+
+        /* ---- Project Card (showcase layout) ---- */
+        .proj-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(108, 99, 255, 0.2);
+        }
+
+        .proj-card.img-right {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .proj-card.img-left {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .proj-card.img-left .proj-img-col {
+            order: -1;
+        }
+
+        .proj-card.img-left .proj-info-col {
+            order: 1;
+        }
+
+        /* Image column */
+        .proj-img-col {
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .proj-img-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+        }
+
+        .proj-card:hover .proj-img-col img {
+            transform: scale(1.05);
+        }
+
+        .proj-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(8, 15, 35, 0.15) 0%, rgba(8, 15, 35, 0.05) 100%);
+        }
+
+        .proj-num-watermark {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.08);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .proj-live-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            backdrop-filter: blur(12px);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .proj-live-badge.live {
+            background: rgba(67, 233, 123, 0.2);
+            border: 1px solid rgba(67, 233, 123, 0.4);
+            color: #43e97b;
+        }
+
+        .proj-live-badge.wip {
+            background: rgba(247, 197, 159, 0.2);
+            border: 1px solid rgba(247, 197, 159, 0.35);
+            color: #f7c59f;
+        }
+
+        .proj-live-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+            animation: pulse-dot 2s infinite;
+        }
+
+        /* Info column */
+        .proj-info-col {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            justify-content: center;
+            position: relative;
+        }
+
+        .proj-info-col::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--glass-border);
+        }
+
+        .proj-card.img-right .proj-info-col::before {
+            left: 0;
+        }
+
+        .proj-card.img-left .proj-info-col::before {
+            right: 0;
+        }
+
+        .proj-tag-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .proj-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .proj-desc {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+
+        .proj-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .proj-bullets li {
+            display: flex;
+            gap: 0.65rem;
+            align-items: flex-start;
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .proj-bullets li::before {
+            content: '▸';
+            color: var(--accent-2);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .proj-divider {
+            height: 1px;
+            background: var(--glass-border);
+            margin: 0.25rem 0;
+        }
+
+        .proj-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .proj-tech-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .proj-link-row {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-playstore {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #01875f, #00da8f);
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(1, 135, 95, 0.3);
+        }
+
+        .btn-playstore:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(1, 135, 95, 0.45);
+        }
+
+        .btn-playstore svg {
+            width: 15px;
+            height: 15px;
+            fill: #fff;
+            flex-shrink: 0;
+        }
+
+        .btn-web {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-web:hover {
+            background: rgba(0, 212, 255, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-demo:hover {
+            border-color: var(--accent-1);
+            color: var(--text-primary);
+        }
+
+        /* Small personal project cards */
+        .mini-proj-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .mini-proj-card {
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .mini-proj-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 900px) {
+
+            .proj-card,
+            .proj-card.img-right,
+            .proj-card.img-left {
+                grid-template-columns: 1fr;
+            }
+
+            .proj-card.img-left .proj-img-col {
+                order: 0;
+            }
+
+            .proj-card.img-left .proj-info-col {
+                order: 1;
+            }
+
+            .proj-img-col {
+                min-height: 280px;
+            }
+
+            .proj-info-col::before {
+                display: none;
+            }
+
+            .proj-info-col {
+                padding: 2rem;
+            }
+
+            .mini-proj-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---- WhatsApp Floating Button ---- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1) translateY(-4px);
+            color: #fff;
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.5);
+        }
+        
+        .whatsapp-float svg {
+            width: 50%;
+            height: 50%;
+            fill: currentColor;
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <canvas id="particles-canvas"></canvas>
+    <!-- WATERMARK -->
+    <div class="wm-wrap" aria-hidden="true">
+        <div class="wm-line"><span class="wm-letter">A</span><span class="wm-letter">P</span><span
+                class="wm-letter">P</span></div>
+        <div class="wm-line"><span class="wm-letter">D</span><span class="wm-letter">E</span><span
+                class="wm-letter">V</span><span class="wm-letter">E</span><span class="wm-letter">L</span><span
+                class="wm-letter">O</span><span class="wm-letter">P</span><span class="wm-letter">E</span><span
+                class="wm-letter">R</span></div>
+    </div>
+    <div class="orb orb-violet" style="width:600px;height:600px;top:-150px;right:-200px;opacity:0.28;"></div>
+    <div class="orb orb-cyan" style="width:400px;height:400px;bottom:10%;left:-150px;opacity:0.15;"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="https://corseltechnologies.com/" class="nav-logo">
+                    <div class="nav-logo-icon">CT</div>
+                    <span>Corsel<span class="text-gradient"> Technologies</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Projects</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="https://corseltechnologies.com/contact/" class="btn btn-primary btn-sm">Contact Us</a>
+                </div>
+                <button class="nav-menu-btn" id="nav-menu-btn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="page-hero-badge" style="margin: 0 auto 1.25rem;">Portfolio</div>
+            <h1 class="display-xl">Apps We've <span class="text-gradient">Built</span></h1>
+            <p style="color:var(--text-secondary);font-size:1.05rem;max-width:500px;line-height:1.7;margin-top:1rem;margin-left:auto;margin-right:auto;">
+                Production-grade mobile & web apps — live on Play Store and serving real users. Crafted by Corsel
+                Technologies.
+            </p>
+        </div>
+    </div>
+
+    <!-- MAIN PROJECTS -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Filter -->
+            <div class="filter-bar reveal">
+                <button class="filter-btn active" onclick="filterProjects(this,'all')">All</button>
+                <button class="filter-btn" onclick="filterProjects(this,'flutter')">Flutter</button>
+                <button class="filter-btn" onclick="filterProjects(this,'healthcare')">Healthcare</button>
+                <button class="filter-btn" onclick="filterProjects(this,'ecommerce')">E-Commerce</button>
+                <button class="filter-btn" onclick="filterProjects(this,'education')">Education</button>
+                <button class="filter-btn" onclick="filterProjects(this,'realestate')">Real Estate</button>
+            </div>
+
+            <div id="proj-list" style="display:flex;flex-direction:column;gap:2.5rem;">
+
+                <!-- ===== 01 BOOKLORE ===== -->
+                <div class="proj-card img-right reveal" data-category="flutter education">
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-green">Education</span>
+                            <span class="tag tag-cyan">Firebase</span>
+                            <span class="tag tag-pink">Publishing</span>
+                        </div>
+                        <h3 class="proj-title">Booklore — Read, Publish &amp; Explore Books</h3>
+                        <p class="proj-desc">A digital reading &amp; publishing platform connecting readers and
+                            independent authors. One-stop destination to discover, read, and self-publish books
+                            effortlessly.</p>
+                        <ul class="proj-bullets">
+                            <li>Built complete Flutter app with smooth reading UI, pagination, and offline support</li>
+                            <li>Author publishing workflow — write, format, and publish books in-app</li>
+                            <li>Firebase Auth + Firestore + Storage for real-time sync, profiles, and book hosting</li>
+                            <li>Published to Play Store under SURAVIKA TECHNOLOGIES PVT LTD</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="https://play.google.com/store/apps/details?id=com.BookLore.digitali360&hl=en_IN"
+                                    target="_blank" rel="noopener" class="btn-playstore">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M3.18 23.76c.35.2.75.24 1.12.12l12.44-7.2-2.58-2.58zm16.31-9.67L16.96 12l2.53-2.09-2.94-1.72-2.3 2.3v2.99l2.3 2.3zM4.3.12A1.5 1.5 0 0 0 3 1.5v21a1.5 1.5 0 0 0 1.3 1.38L15.87 12zm11.36 6.62L4.3.12l2.61 2.61z" />
+                                    </svg>
+                                    Play Store
+                                </a>
+                                <a href="https://booklore.in/" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Website</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-img-col">
+                        <img src="images/booklore.jpg" alt="Booklore App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Live on Play Store
+                        </div>
+                        <div class="proj-num-watermark">01</div>
+                    </div>
+                </div>
+
+                <!-- ===== 02 RAPIDMEDIK USER ===== -->
+                <div class="proj-card img-left reveal" data-category="flutter healthcare">
+                    <div class="proj-img-col">
+                        <img src="images/Rapidmedik-user.jpg" alt="RapidMedik User App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Live on Play Store
+                        </div>
+                        <div class="proj-num-watermark">02</div>
+                    </div>
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Healthcare</span>
+                            <span class="tag tag-cyan">Firebase</span>
+                        </div>
+                        <h3 class="proj-title">RapidMedik — Patient App</h3>
+                        <p class="proj-desc">Book doctors, order lab tests &amp; medicines online. Your complete
+                            healthcare companion — serving real patients across India.</p>
+                        <ul class="proj-bullets">
+                            <li>Doctor discovery, appointment booking, and real-time slot management</li>
+                            <li>Medicine ordering with cart, payment gateway, and live order tracking</li>
+                            <li>Lab test booking with in-app report delivery via Firebase Storage</li>
+                            <li>Designed for all age groups with an intuitive, accessible UI</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart · REST APIs</span>
+                            <div class="proj-link-row">
+                                <a href="https://play.google.com/store/apps/details?id=com.rapidmedik.customerapp1&hl=en_IN"
+                                    target="_blank" rel="noopener" class="btn-playstore">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M3.18 23.76c.35.2.75.24 1.12.12l12.44-7.2-2.58-2.58zm16.31-9.67L16.96 12l2.53-2.09-2.94-1.72-2.3 2.3v2.99l2.3 2.3zM4.3.12A1.5 1.5 0 0 0 3 1.5v21a1.5 1.5 0 0 0 1.3 1.38L15.87 12zm11.36 6.62L4.3.12l2.61 2.61z" />
+                                    </svg>
+                                    Play Store
+                                </a>
+                                <a href="https://rapidmedik.in" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 03 RAPIDMEDIK DOCTOR ===== -->
+                <div class="proj-card img-right reveal" data-category="flutter healthcare">
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Healthcare</span>
+                            <span class="tag tag-green">B2B</span>
+                        </div>
+                        <h3 class="proj-title">RapidMedik Partner — Doctor &amp; Provider App</h3>
+                        <p class="proj-desc">Purpose-built for healthcare providers. Doctors, labs, and pharmacies
+                            manage their entire practice, appointments, orders, and earnings from one powerful
+                            dashboard.</p>
+                        <ul class="proj-bullets">
+                            <li>Real-time appointment management and instant acceptance system</li>
+                            <li>Earnings analytics dashboard — consultations, revenue, patient history</li>
+                            <li>Push notifications for new bookings — zero missed appointments</li>
+                            <li>Doctor profile management: specializations, slots, consultation fees</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart · Provider</span>
+                            <div class="proj-link-row">
+                                <a href="https://play.google.com/store/apps/details?id=com.digitali360.rapidmedikdoctor&hl=en_IN"
+                                    target="_blank" rel="noopener" class="btn-playstore">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M3.18 23.76c.35.2.75.24 1.12.12l12.44-7.2-2.58-2.58zm16.31-9.67L16.96 12l2.53-2.09-2.94-1.72-2.3 2.3v2.99l2.3 2.3zM4.3.12A1.5 1.5 0 0 0 3 1.5v21a1.5 1.5 0 0 0 1.3 1.38L15.87 12zm11.36 6.62L4.3.12l2.61 2.61z" />
+                                    </svg>
+                                    Play Store
+                                </a>
+                                <a href="https://rapidmedik.in" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Website</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-img-col">
+                        <img src="images/Rapidmedik-doc.jpg" alt="RapidMedik Doctor App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Live on Play Store
+                        </div>
+                        <div class="proj-num-watermark">03</div>
+                    </div>
+                </div>
+
+                <!-- ===== 04 MEDISLASH ===== -->
+                <div class="proj-card img-left reveal" data-category="flutter healthcare">
+                    <div class="proj-img-col">
+                        <img src="images/Medislash.jpg" alt="Medislash App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Platform Live</div>
+                        <div class="proj-num-watermark">04</div>
+                    </div>
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Healthcare</span>
+                            <span class="tag tag-cyan">MediTech</span>
+                        </div>
+                        <h3 class="proj-title">Medislash — Digital Healthcare Platform</h3>
+                        <p class="proj-desc">A comprehensive digital health solution bridging patients and medical
+                            services. End-to-end experience: consultations, diagnostics, and healthcare delivery —
+                            accessible at medislash.in.</p>
+                        <ul class="proj-bullets">
+                            <li>Flutter mobile app with seamless patient onboarding and service discovery</li>
+                            <li>Online consultations, medical record management, and health history tracking</li>
+                            <li>Secure payment integration with robust error handling and retry logic</li>
+                            <li>Optimized for lower-end devices across diverse Indian demographics</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="https://medislash.in/" target="_blank" rel="noopener" class="btn-web">🌐 Visit
+                                    medislash.in</a>
+                                <a href="contact.html" class="btn-demo">Request Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 05 ZEDCASA ===== -->
+                <div class="proj-card img-right reveal" data-category="flutter ecommerce">
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-cyan">Firebase</span>
+                            <span class="tag tag-green">E-Commerce</span>
+                            <span class="tag tag-pink">Furniture</span>
+                        </div>
+                        <h3 class="proj-title">Zedcasa — Premium Furniture &amp; Home Décor</h3>
+                        <p class="proj-desc">A full-featured furniture e-commerce app for home, office, hotel, and
+                            commercial spaces — combining rich product discovery with a seamless purchasing experience.
+                        </p>
+                        <ul class="proj-bullets">
+                            <li>Categorized listings — home, office, outdoor and luxury furniture segments</li>
+                            <li>Advanced filtering by room type, material, price range, and brand</li>
+                            <li>Wishlist, cart, secure checkout, and delivery order tracking</li>
+                            <li>Immersive product pages: image gallery, dimensions, reviews, AR-ready</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Provider · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="contact.html" class="btn-demo">Request Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-img-col">
+                        <img src="images/zedcasa.jpg" alt="Zedcasa App Mockup" loading="lazy"
+                            style="object-position:center center;" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge wip"><span class="proj-live-badge-dot"></span> In Development</div>
+                        <div class="proj-num-watermark">05</div>
+                    </div>
+                </div>
+
+                <!-- ===== 06 PROPPINS ===== -->
+                <div class="proj-card img-left reveal" data-category="flutter realestate ecommerce">
+                    <div class="proj-img-col">
+                        <img src="images/proppins.jpg" alt="Proppins App Mockup" loading="lazy"
+                            style="object-position:center top;" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Platform Live</div>
+                        <div class="proj-num-watermark">06</div>
+                    </div>
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-green">Real Estate</span>
+                            <span class="tag tag-cyan">PropTech</span>
+                        </div>
+                        <h3 class="proj-title">Proppins — Smart Property Discovery</h3>
+                        <p class="proj-desc">A modern PropTech platform revolutionizing how people discover, explore,
+                            and manage properties — connecting buyers, renters, and owners through an intelligent
+                            listing system. Live at proppins.com.</p>
+                        <ul class="proj-bullets">
+                            <li>Advanced property search — filter by location, price, type &amp; amenities</li>
+                            <li>Interactive detail pages: image carousels, floor plans, map &amp; contact-owner</li>
+                            <li>Owner portal for listing, editing, and promoting properties</li>
+                            <li>Real-time buyer–owner chat and saved searches via Firebase</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="https://proppins.com/" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Visit proppins.com</a>
+                                <a href="contact.html" class="btn-demo">Request Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end #proj-list -->
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0;text-align:center;">
+        <div class="container">
+            <div class="glass-card reveal"
+                style="padding:4rem 3rem;border-radius:var(--radius-xl);position:relative;overflow:hidden;">
+                <div class="orb orb-violet"
+                    style="width:300px;height:300px;bottom:-150px;right:-100px;opacity:0.3;position:absolute;"></div>
+                <div class="section-tag"
+                    style="display:block;text-align:center;max-width:fit-content;margin:0 auto 1.5rem;">Let's Build
+                </div>
+                <h2 class="display-md" style="margin-bottom:1rem;">Have a Project in Mind?</h2>
+                <p style="color:var(--text-secondary);max-width:480px;margin:0 auto 2rem;line-height:1.7;">
+                    From idea to Play Store — we take products end-to-end. Let's talk about your next app.
+                </p>
+                <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+                    <a href="https://corseltechnologies.com/contact/" class="btn btn-primary btn-lg">Start a Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Icon -->
+    <a href="https://wa.me/918970997777?text=Hi,%20i%20need%20an%20meeting%20for%20Mobile%20development%20requirements%20discussion" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .064 3.551.06 7.913a7.84 7.84 0 0 0 1.054 3.96L.003 16l4.24-1.107a7.8 7.8 0 0 0 3.748.95c4.364 0 7.933-3.552 7.937-7.915a7.86 7.86 0 0 0-2.327-5.602zM7.994 14.505c-1.352 0-2.673-.36-3.83-1.04l-.275-.164-2.848.747.76-2.76-.178-.285a6.45 6.45 0 0 1-1.006-3.48c0-3.57 2.906-6.476 6.48-6.476 1.731 0 3.358.675 4.58 1.9 1.22 1.226 1.894 2.855 1.894 4.586 0 3.575-2.906 6.48-6.482 6.48zm3.555-4.856c-.195-.098-1.152-.569-1.33-.634-.176-.065-.306-.098-.435.097-.13.195-.503.634-.616.764-.112.13-.225.147-.42.049-.195-.098-.823-.304-1.567-.97-.58-.518-.97-1.156-1.083-1.352-.113-.195-.012-.301.085-.399.088-.088.195-.228.293-.342.098-.113.13-.195.195-.325.065-.13.033-.244-.016-.342-.05-.098-.435-1.047-.596-1.432-.158-.375-.318-.324-.435-.33-.112-.005-.244-.007-.374-.007s-.342.049-.52.244c-.179.195-.684.666-.684 1.624s.702 1.884.8 2.014c.098.13 1.374 2.094 3.327 2.94.464.2.827.322 1.11.411.466.148.89.127 1.226.077.38-.057 1.152-.47 1.314-.925.162-.455.162-.843.113-.924-.05-.081-.18-.13-.375-.228z"/>
+        </svg>
+    </a>
+
+    <script>
+        // ============================================
+        //  PORTFOLIO — Shared JavaScript
+        //  Corsel Technologies
+        // ============================================
+
+        /* ---- Custom Cursor ---- */
+        function initCursor() {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursor-follower');
+            if (!cursor || !follower) return;
+
+            let mouseX = 0, mouseY = 0;
+            let followerX = 0, followerY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX; mouseY = e.clientY;
+                cursor.style.left = mouseX + 'px';
+                cursor.style.top = mouseY + 'px';
+            });
+
+            function animateFollower() {
+                followerX += (mouseX - followerX) * 0.12;
+                followerY += (mouseY - followerY) * 0.12;
+                follower.style.left = followerX + 'px';
+                follower.style.top = followerY + 'px';
+                requestAnimationFrame(animateFollower);
+            }
+            animateFollower();
+
+            document.querySelectorAll('a, button, .glass-card, .btn, .nav-link, input, textarea').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+        }
+
+        /* ---- Particle Canvas ---- */
+        function initParticles() {
+            const canvas = document.getElementById('particles-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const PARTICLE_COUNT = 80;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    radius: Math.random() * 1.5 + 0.5,
+                    alpha: Math.random() * 0.5 + 0.1,
+                    color: Math.random() > 0.5 ? '108,99,255' : '0,212,255'
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+                    if (p.y < 0) p.y = canvas.height;
+                    if (p.y > canvas.height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+                    ctx.fill();
+
+                    // Lines between close particles
+                    particles.slice(i + 1).forEach(p2 => {
+                        const dx = p.x - p2.x, dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(108,99,255,${0.08 * (1 - dist / 120)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    });
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /* ---- Navbar Scroll Effect ---- */
+        function initNavbar() {
+            const nav = document.querySelector('.navbar');
+            if (!nav) return;
+            window.addEventListener('scroll', () => {
+                nav.classList.toggle('scrolled', window.scrollY > 40);
+            });
+        }
+
+        /* ---- Mobile Menu ---- */
+        function initMobileMenu() {
+            const btn = document.getElementById('nav-menu-btn');
+            const mobile = document.getElementById('mobile-nav');
+            if (!btn || !mobile) return;
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('open');
+                mobile.classList.toggle('open');
+                document.body.style.overflow = mobile.classList.contains('open') ? 'hidden' : '';
+            });
+            mobile.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    btn.classList.remove('open');
+                    mobile.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+
+        /* ---- Scroll Reveal ---- */
+        function initScrollReveal() {
+            const els = document.querySelectorAll('.reveal');
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            els.forEach(el => io.observe(el));
+        }
+
+        /* ---- Counter Animation ---- */
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (!e.isIntersecting) return;
+                    const el = e.target;
+                    const target = parseFloat(el.dataset.count);
+                    const isFloat = el.dataset.count.includes('.');
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 2000;
+                    const start = performance.now();
+                    function update(now) {
+                        const t = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - t, 4);
+                        const val = eased * target;
+                        el.textContent = (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+                        if (t < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                    io.unobserve(el);
+                });
+            }, { threshold: 0.8 });
+            counters.forEach(c => io.observe(c));
+        }
+
+        /* ---- Active Nav Link ---- */
+        function setActiveNavLink() {
+            const current = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === current || (current === '' && href === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        /* ---- Tilt Effect on Cards ---- */
+        function initTilt() {
+            document.querySelectorAll('[data-tilt]').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(800px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        /* ---- Initialize everything ---- */
+        document.addEventListener('DOMContentLoaded', () => {
+            initCursor();
+            initParticles();
+            initNavbar();
+            initMobileMenu();
+            initScrollReveal();
+            animateCounters();
+            setActiveNavLink();
+            initTilt();
+        });
+    </script>
+    <script>
+        function filterProjects(btn, category) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#proj-list > [data-category]').forEach(card => {
+                if (category === 'all' || card.dataset.category.split(' ').includes(category)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
